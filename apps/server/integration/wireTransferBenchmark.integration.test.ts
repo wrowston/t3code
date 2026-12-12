@@ -169,6 +169,7 @@ import * as AntigravityInstallation from "../src/provider/AntigravityInstallatio
 import * as CodexInstallation from "../src/provider/CodexInstallation.ts";
 import * as DocumentText from "../src/provider/DocumentText.ts";
 import * as ModelManifest from "../src/provider/ModelManifest.ts";
+import * as CloudMachineService from "../src/cloudMachines/CloudMachineService.ts";
 import * as ProviderAuthService from "../src/provider/ProviderAuthService.ts";
 import * as ProviderInstallation from "../src/provider/providerInstallation.ts";
 import * as ProviderInstallationGate from "../src/provider/ProviderInstallationGate.ts";
@@ -1355,6 +1356,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         }),
         Layer.mock(ProjectSetupScriptRunner.ProjectSetupScriptRunner)({}),
         Layer.mock(ProviderAuthService.ProviderAuthService)({}),
+        Layer.mock(CloudMachineService.CloudMachineService)({}),
         Layer.mock(ProviderInstallation.ProviderInstallation)({}),
         Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({
           listInstances: Effect.succeed([

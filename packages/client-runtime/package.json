@@ -368,6 +368,10 @@
       "types": "./src/state/peerLinks.ts",
       "default": "./src/state/peerLinks.ts"
     },
+    "./state/cloudMachines": {
+      "types": "./src/state/cloudMachines.ts",
+      "default": "./src/state/cloudMachines.ts"
+    },
     "./state/environmentHttpAuth": {
       "types": "./src/state/environmentHttpAuth.ts",
       "default": "./src/state/environmentHttpAuth.ts"

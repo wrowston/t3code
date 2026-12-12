@@ -231,6 +231,7 @@ import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.t
 import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
+import * as CloudMachineService from "./cloudMachines/CloudMachineService.ts";
 import * as ProviderAuthService from "./provider/ProviderAuthService.ts";
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as ServerSelfUpdate from "./cloud/selfUpdate.ts";
@@ -2139,6 +2140,7 @@ export const layerWsRpc = (
       const acpRegistrySessions = yield* AcpRegistrySessions.AcpRegistrySessions;
       const providerMaintenanceRunner = yield* ProviderMaintenanceRunner.ProviderMaintenanceRunner;
       const providerAuth = yield* ProviderAuthService.ProviderAuthService;
+      const cloudMachines = yield* CloudMachineService.CloudMachineService;
       const providerInstallation = yield* ProviderInstallation.ProviderInstallation;
       const serverSelfUpdate = yield* ServerSelfUpdate.ServerSelfUpdate;
       const npmRelease = yield* NpmRelease.NpmRelease;
@@ -3582,6 +3584,31 @@ export const layerWsRpc = (
         [WS_METHODS.providerInstallCancel]: (input) => providerInstallation.cancel(input),
         [WS_METHODS.providerInstallSubscribe]: (input) => providerInstallation.subscribe(input),
         [WS_METHODS.providerInstallRemove]: (input) => providerInstallation.remove(input),
+        [WS_METHODS.cloudMachinesListProviders]: () => cloudMachines.listProviders,
+        [WS_METHODS.cloudMachinesCheckAuth]: (input) => cloudMachines.checkAuth(input.providerId),
+        [WS_METHODS.cloudMachinesInstallCliStart]: (input) =>
+          cloudMachines.installCliStart(input.providerId),
+        [WS_METHODS.cloudMachinesInstallCliCancel]: (input) =>
+          cloudMachines.installCliCancel(input.providerId, input.operationId),
+        [WS_METHODS.cloudMachinesInstallCliSubscribe]: (input) =>
+          cloudMachines.installCliSubscribe(input.providerId),
+        [WS_METHODS.cloudMachinesLoginStart]: (input) =>
+          cloudMachines.loginStart(input.providerId, currentSessionId),
+        [WS_METHODS.cloudMachinesLoginCancel]: (input) =>
+          cloudMachines.loginCancel(input.providerId, input.flowId, currentSessionId),
+        [WS_METHODS.cloudMachinesLoginSubscribe]: (input) =>
+          cloudMachines.loginSubscribe(input.providerId, currentSessionId),
+        [WS_METHODS.cloudMachinesList]: (input) => cloudMachines.list(input.providerId),
+        [WS_METHODS.cloudMachinesProvisionStart]: (input) =>
+          cloudMachines.provisionStart(input, currentSessionId),
+        [WS_METHODS.cloudMachinesProvisionCancel]: (input) =>
+          cloudMachines.provisionCancel(input.providerId, input.operationId, currentSessionId),
+        [WS_METHODS.cloudMachinesProvisionSubscribe]: (input) =>
+          cloudMachines.provisionSubscribe(input.providerId, currentSessionId),
+        [WS_METHODS.cloudMachinesPair]: (input) => cloudMachines.pair(input),
+        [WS_METHODS.cloudMachinesStart]: (input) => cloudMachines.start(input),
+        [WS_METHODS.cloudMachinesStop]: (input) => cloudMachines.stop(input),
+        [WS_METHODS.cloudMachinesDestroy]: (input) => cloudMachines.destroy(input),
         [WS_METHODS.serverUpdateServer]: (input) => serverSelfUpdate.update(input),
         [WS_METHODS.serverGetNpmRelease]: (input) => npmRelease.get(input),
         [WS_METHODS.serverUpdateServerWithProgress]: (input) =>
@@ -4733,6 +4760,7 @@ export const layer = Layer.unwrap(
     const serverBrowser = yield* ServerBrowser.ServerBrowser;
     const serverSelfUpdate = yield* ServerSelfUpdate.ServerSelfUpdate;
     const providerMaintenanceRunner = yield* ProviderMaintenanceRunner.ProviderMaintenanceRunner;
+    const cloudMachines = yield* CloudMachineService.CloudMachineService;
     const npmRelease = yield* NpmRelease.NpmRelease;
     const pullRequests = yield* PullRequestService.PullRequestService;
     const issues = yield* IssueService.IssueService;
@@ -4837,9 +4865,12 @@ export const layer = Layer.unwrap(
               Layer.provide(Layer.succeed(SqlClient.SqlClient, sql)),
               // Installs outlive the connection that started them and lock across clients.
               Layer.provide(
-                Layer.succeed(
-                  ProviderMaintenanceRunner.ProviderMaintenanceRunner,
-                  providerMaintenanceRunner,
+                Layer.merge(
+                  Layer.succeed(
+                    ProviderMaintenanceRunner.ProviderMaintenanceRunner,
+                    providerMaintenanceRunner,
+                  ),
+                  Layer.succeed(CloudMachineService.CloudMachineService, cloudMachines),
                 ),
               ),
               Layer.provide(Layer.succeed(NpmRelease.NpmRelease, npmRelease)),

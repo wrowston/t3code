@@ -113,6 +113,17 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.threadHandoffAdopt]: AuthOrchestrationOperateScope,
   // Send stores and sends a report from a thread's turn: the bar of running that thread.
   [WS_METHODS.agentFeedbackAnswerRequest]: AuthOrchestrationOperateScope,
+  // Managing cloud machines invokes provider CLIs and creates billable remote hosts.
+  [WS_METHODS.cloudMachinesInstallCliStart]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesInstallCliCancel]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesLoginStart]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesLoginCancel]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesProvisionStart]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesProvisionCancel]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesPair]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesStart]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesStop]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.cloudMachinesDestroy]: AuthEnvironmentMaintainScope,
 } as const;
 export type ClientGuardedRpcTag = keyof typeof CLIENT_GUARDED_RPC_SCOPES;
 

@@ -1648,6 +1648,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("add pair backend host code ssh config agent tunnel saved t3 connect")],
   },
   {
+    id: "cloud-machines",
+    title: msg("Cloud machines"),
+    to: "/settings/connections",
+    targetId: "cloud-machines",
+    searchTerms: [msg("fly fly.io flyctl docker remote machine spin up provision volume cloud vm")],
+  },
+  {
     id: "load-balancing",
     title: msg("Load balancing"),
     to: "/settings/connections",
