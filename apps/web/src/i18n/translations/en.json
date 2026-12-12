@@ -15745,7 +15745,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -23105,5 +23114,145 @@
       }
     ],
     ")"
-  ]
+  ],
+  "0f6d7b77cbec7dc4": "Cloud machines",
+  "5a5d7d2f915da438": "Loading cloud providers…",
+  "2e8b1a5244abeee0": "Checking available cloud machine providers on this host.",
+  "4c85c78837cbdb47": "Cloud machine connected",
+  "e184591a028d9e6c": [["name"], " is paired and ready in Environments."],
+  "295857254fbcceab": "Machine deployed, but automatic pairing failed. Click Connect on the machine row to retry.",
+  "c48d0394cb027409": "Automatic pairing failed",
+  "30c415cc0ddbbbbd": "Could not start CLI installation.",
+  "f1946278acc846b6": "Could not start cloud provider sign-in.",
+  "8b1a40a6512e8873": "Could not start provisioning.",
+  "6ee24d34624968af": "Could not pair this machine.",
+  "52531bae556c6a20": "Could not connect to this machine.",
+  "819bd8d15b946ac1": [["name"], " is now paired in Environments."],
+  "f415a4b8271dc46f": "Could not start machine.",
+  "dffd1b565bb1bade": "Could not stop machine.",
+  "20965a04ea278f39": [
+    "Destroy \"",
+    ["name"],
+    "\"? This permanently deletes the ",
+    ["provider"],
+    " app (",
+    ["appName"],
+    ") and its persistent home volume, including any unpushed work and agent credentials stored on it."
+  ],
+  "b4744ce6980d6437": "Could not destroy machine.",
+  "ec83ddb63f0ce579": "Cloud machine destroyed",
+  "17a0924876776a15": [["name"], " has been removed from ", ["provider"], "."],
+  "a95ed2ebe5a27f1e": [
+    "Spin up remote agent machines on ",
+    ["provider"],
+    ". More providers coming soon."
+  ],
+  "5103bcfc6ebda8fb": "Spin up remote agent machines on your cloud provider.",
+  "1a67e7ce8d4b9fb8": "Host environment",
+  "7fd64dbb5d3ef423": "Cloud provider",
+  "1edfa13e6f50fd78": "Refresh cloud machines",
+  "bf2c4a167c8eeb79": ["Checking ", ["provider"], " CLI status…"],
+  "e358cc3d5193572e": ["Finish signing in to ", ["provider"], " in your browser."],
+  "d416efbabe6e4423": "Waiting for sign-in link…",
+  "fc0f9b1715ad0af6": "Sign-in link copied",
+  "2c4895456832ddc6": "Provisioning cloud machine…",
+  "d3f87da9da63811c": "Loading cloud machines…",
+  "8a8346cc3dc8685e": "No cloud machines yet",
+  "799d7d3685087767": [
+    "Launch a ",
+    ["provider"],
+    " machine with Node, Bun, git, gh, ripgrep, and coding agent CLIs preinstalled on a persistent $HOME volume."
+  ],
+  "2f901eb17f7166b5": "Auto-stop",
+  "c62678df59fc5dff": "Paired",
+  "5ec858895f0e539f": ["Destroy ", ["name"]],
+  "38775257157cbd72": "Optional (e.g. dev-box)",
+  "3318ca3b62eaccb5": ["Leave blank to build remotely on ", ["provider"]],
+  "46ae487e6550f268": "New cloud machine",
+  "60fda06579431031": [
+    "Install the ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " CLI on this host to launch remote agent machines with persistent home storage and no local Docker required."
+  ],
+  "54ba357f2716ca65": [
+    "Signed in as",
+    " ",
+    {
+      "t": "RedactedSensitiveText",
+      "i": 1
+    },
+    ". Machines run T3 Code as a non-root user with",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "$HOME"
+    },
+    " on a persistent volume."
+  ],
+  "16a78da32d8d504a": [
+    "Signed in to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "a6017c0b8eae6137": [
+    "Sign in to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to spin up and manage remote agent machines."
+  ],
+  "6cd4dc1131cd0a18": [
+    "Install ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " CLI"
+  ],
+  "4f0b69908bd4d2a5": "Recheck",
+  "100ae635775a379a": [
+    "Sign in to ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "71937ad277ca0031": "Manual install command:",
+  "2d3adf75168f052f": "Launch machine",
+  "7a4e5e17bc86fd03": "Start",
+  "ba4b3f7c4479f91c": "Destroy",
+  "98a8833ad15f60be": [
+    "New ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " cloud machine"
+  ],
+  "a87501cebe29d5b5": [
+    "Deploys a remote T3 Code machine with Node, Bun, git, gh, ripgrep, and coding agent CLIs preinstalled, with ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "$HOME"
+    },
+    " mounted on a persistent volume."
+  ],
+  "195328c194e426d1": "Machine name",
+  "b56c8c003c79841d": "Region",
+  "6aab670d9da35a41": "CPU & memory",
+  "671e961d231fe8a8": "Persistent home volume",
+  "7eed87123fa576c8": "Idle auto-stop",
+  "e00475633759f311": "Stops compute when idle and wakes on reconnect. Your volume and agent logins persist.",
+  "88dad674467437be": "Prebuilt image (optional)",
+  "24599a05615efe8f": "Create & connect",
+  "e75051838dda2dad": "fly fly.io flyctl docker remote machine spin up provision volume cloud vm"
 }

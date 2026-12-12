@@ -286,6 +286,22 @@ const RPC_AGGREGATES = {
   [WS_METHODS.subscribeServerConfig]: "server",
   [WS_METHODS.subscribeServerLifecycle]: "server",
   [WS_METHODS.subscribeAuthAccess]: "auth",
+  [WS_METHODS.cloudMachinesListProviders]: "cloudMachines",
+  [WS_METHODS.cloudMachinesCheckAuth]: "cloudMachines",
+  [WS_METHODS.cloudMachinesInstallCliStart]: "cloudMachines",
+  [WS_METHODS.cloudMachinesInstallCliCancel]: "cloudMachines",
+  [WS_METHODS.cloudMachinesInstallCliSubscribe]: "cloudMachines",
+  [WS_METHODS.cloudMachinesLoginStart]: "cloudMachines",
+  [WS_METHODS.cloudMachinesLoginCancel]: "cloudMachines",
+  [WS_METHODS.cloudMachinesLoginSubscribe]: "cloudMachines",
+  [WS_METHODS.cloudMachinesList]: "cloudMachines",
+  [WS_METHODS.cloudMachinesProvisionStart]: "cloudMachines",
+  [WS_METHODS.cloudMachinesProvisionCancel]: "cloudMachines",
+  [WS_METHODS.cloudMachinesProvisionSubscribe]: "cloudMachines",
+  [WS_METHODS.cloudMachinesPair]: "cloudMachines",
+  [WS_METHODS.cloudMachinesStart]: "cloudMachines",
+  [WS_METHODS.cloudMachinesStop]: "cloudMachines",
+  [WS_METHODS.cloudMachinesDestroy]: "cloudMachines",
 } as const satisfies Readonly<Record<WsRpcMethod, string>>;
 
 const RPC_SPAN_PREFIX = "ws.rpc";

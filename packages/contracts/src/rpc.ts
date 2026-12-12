@@ -1,4 +1,22 @@
 import {
+  CloudMachineAuthStatus,
+  CloudMachineCliInstallCancelInput,
+  CloudMachineCliInstallState,
+  CloudMachineDestroyResult,
+  CloudMachineListResult,
+  CloudMachineLoginCancelInput,
+  CloudMachineLoginState,
+  CloudMachineOperationError,
+  CloudMachinePairingInfo,
+  CloudMachineProviderInput,
+  CloudMachineProvidersResult,
+  CloudMachineProvisionCancelInput,
+  CloudMachineProvisionInput,
+  CloudMachineProvisionState,
+  CloudMachineRefInput,
+  CloudMachineSummary,
+} from "./cloudMachines.ts";
+import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
@@ -707,6 +725,23 @@ export const WS_METHODS = {
   cloudGetRelayClientStatus: "cloud.getRelayClientStatus",
   cloudInstallRelayClient: "cloud.installRelayClient",
 
+  cloudMachinesListProviders: "cloudMachines.listProviders",
+  cloudMachinesCheckAuth: "cloudMachines.checkAuth",
+  cloudMachinesInstallCliStart: "cloudMachines.installCliStart",
+  cloudMachinesInstallCliCancel: "cloudMachines.installCliCancel",
+  cloudMachinesInstallCliSubscribe: "cloudMachines.installCliSubscribe",
+  cloudMachinesLoginStart: "cloudMachines.loginStart",
+  cloudMachinesLoginCancel: "cloudMachines.loginCancel",
+  cloudMachinesLoginSubscribe: "cloudMachines.loginSubscribe",
+  cloudMachinesList: "cloudMachines.list",
+  cloudMachinesProvisionStart: "cloudMachines.provisionStart",
+  cloudMachinesProvisionCancel: "cloudMachines.provisionCancel",
+  cloudMachinesProvisionSubscribe: "cloudMachines.provisionSubscribe",
+  cloudMachinesPair: "cloudMachines.pair",
+  cloudMachinesStart: "cloudMachines.start",
+  cloudMachinesStop: "cloudMachines.stop",
+  cloudMachinesDestroy: "cloudMachines.destroy",
+
   pullRequestsList: "pullRequests.list",
   pullRequestsListStats: "pullRequests.listStats",
   pullRequestsFilterOptions: "pullRequests.filterOptions",
@@ -1340,6 +1375,113 @@ const WsCloudInstallRelayClientRpc = Rpc.make(WS_METHODS.cloudInstallRelayClient
   success: RelayClientInstallProgressEventSchema,
   error: Schema.Union([RelayClientInstallFailedError, EnvironmentAuthorizationError]),
   stream: true,
+});
+
+const CloudMachinesRpcError = Schema.Union([
+  CloudMachineOperationError,
+  EnvironmentAuthorizationError,
+]);
+
+const WsCloudMachinesListProvidersRpc = Rpc.make(WS_METHODS.cloudMachinesListProviders, {
+  payload: Schema.Struct({}),
+  success: CloudMachineProvidersResult,
+  error: EnvironmentAuthorizationError,
+});
+
+const WsCloudMachinesCheckAuthRpc = Rpc.make(WS_METHODS.cloudMachinesCheckAuth, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineAuthStatus,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesInstallCliStartRpc = Rpc.make(WS_METHODS.cloudMachinesInstallCliStart, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineCliInstallState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesInstallCliCancelRpc = Rpc.make(WS_METHODS.cloudMachinesInstallCliCancel, {
+  payload: CloudMachineCliInstallCancelInput,
+  success: CloudMachineCliInstallState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesInstallCliSubscribeRpc = Rpc.make(
+  WS_METHODS.cloudMachinesInstallCliSubscribe,
+  {
+    payload: CloudMachineProviderInput,
+    success: CloudMachineCliInstallState,
+    error: CloudMachinesRpcError,
+    stream: true,
+  },
+);
+
+const WsCloudMachinesLoginStartRpc = Rpc.make(WS_METHODS.cloudMachinesLoginStart, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineLoginState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesLoginCancelRpc = Rpc.make(WS_METHODS.cloudMachinesLoginCancel, {
+  payload: CloudMachineLoginCancelInput,
+  success: CloudMachineLoginState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesLoginSubscribeRpc = Rpc.make(WS_METHODS.cloudMachinesLoginSubscribe, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineLoginState,
+  error: CloudMachinesRpcError,
+  stream: true,
+});
+
+const WsCloudMachinesListRpc = Rpc.make(WS_METHODS.cloudMachinesList, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineListResult,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesProvisionStartRpc = Rpc.make(WS_METHODS.cloudMachinesProvisionStart, {
+  payload: CloudMachineProvisionInput,
+  success: CloudMachineProvisionState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesProvisionCancelRpc = Rpc.make(WS_METHODS.cloudMachinesProvisionCancel, {
+  payload: CloudMachineProvisionCancelInput,
+  success: CloudMachineProvisionState,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesProvisionSubscribeRpc = Rpc.make(WS_METHODS.cloudMachinesProvisionSubscribe, {
+  payload: CloudMachineProviderInput,
+  success: CloudMachineProvisionState,
+  error: CloudMachinesRpcError,
+  stream: true,
+});
+
+const WsCloudMachinesPairRpc = Rpc.make(WS_METHODS.cloudMachinesPair, {
+  payload: CloudMachineRefInput,
+  success: CloudMachinePairingInfo,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesStartRpc = Rpc.make(WS_METHODS.cloudMachinesStart, {
+  payload: CloudMachineRefInput,
+  success: CloudMachineSummary,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesStopRpc = Rpc.make(WS_METHODS.cloudMachinesStop, {
+  payload: CloudMachineRefInput,
+  success: CloudMachineSummary,
+  error: CloudMachinesRpcError,
+});
+
+const WsCloudMachinesDestroyRpc = Rpc.make(WS_METHODS.cloudMachinesDestroy, {
+  payload: CloudMachineRefInput,
+  success: CloudMachineDestroyResult,
+  error: CloudMachinesRpcError,
 });
 
 const WsServerReportClientActivityRpc = Rpc.make(WS_METHODS.serverReportClientActivity, {
@@ -2807,6 +2949,22 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerReportClientActivityRpc,
   WsCloudGetRelayClientStatusRpc,
   WsCloudInstallRelayClientRpc,
+  WsCloudMachinesListProvidersRpc,
+  WsCloudMachinesCheckAuthRpc,
+  WsCloudMachinesInstallCliStartRpc,
+  WsCloudMachinesInstallCliCancelRpc,
+  WsCloudMachinesInstallCliSubscribeRpc,
+  WsCloudMachinesLoginStartRpc,
+  WsCloudMachinesLoginCancelRpc,
+  WsCloudMachinesLoginSubscribeRpc,
+  WsCloudMachinesListRpc,
+  WsCloudMachinesProvisionStartRpc,
+  WsCloudMachinesProvisionCancelRpc,
+  WsCloudMachinesProvisionSubscribeRpc,
+  WsCloudMachinesPairRpc,
+  WsCloudMachinesStartRpc,
+  WsCloudMachinesStopRpc,
+  WsCloudMachinesDestroyRpc,
   WsPullRequestsListRpc,
   WsPullRequestsListStatsRpc,
   WsPullRequestsFilterOptionsRpc,
